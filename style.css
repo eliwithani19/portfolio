@@ -11,6 +11,16 @@ body {
     background: #081b29;
 }
 
+html {
+    scroll-padding-top: 110px;
+}
+
+section > *,
+.about > *,
+.contact > * {
+    min-width: 0;
+}
+
 .header {
     position: fixed;
     top: 0;
@@ -22,6 +32,7 @@ body {
     justify-content: space-between;
     align-items: center;
     z-index: 100;
+    gap: 24px;
 }
 
 .logo {
@@ -36,17 +47,25 @@ body {
     transition: .3s;
     opacity: 0;
     animation: slideRight .5s ease forwards;
+    flex-shrink: 0;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(12px, 2vw, 32px);
 }
 
 .navbar a {
     display: inline-block;
-    font-size: 30px;
+    font-size: clamp(18px, 1.8vw, 26px);
     font-family: 'Gill Sans', 'Gill Sans MT';
     font-variant: small-caps;
     color: #efefef;
     text-decoration: none;
     font-weight: 500;
-    margin-left: 35px;
+    padding: 10px 0;
     transition: .3s;
     opacity: 0;
     animation: slideTop .5s ease forwards;
@@ -168,11 +187,9 @@ body {
 
 .about {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 1.5rem;
-    animation: slideTop .5s ease forwards;
-    animation-delay: 2s;
 }
 
 .about-img img {
@@ -180,7 +197,8 @@ body {
     margin-left: 20px;
     max-width: 480px;
     height: 590px;
-    width: 100%;
+    width: calc(100% - 40px);
+    object-fit: cover;
     border-radius: 8px;
     transition: background 0.5s, transform 0.7s;
     box-shadow: -8px -8px 24px rgb(1 34 144 / 35%),
@@ -408,7 +426,7 @@ section {
     grid-template-columns: repeat(auto-fit, minmax(259px, 1fr));
     grid-gap: 0px;
     margin-top: 50px;
-    width: 800px;
+    width: calc(100% - 20px);
     padding: 100px;
     margin-right: 20px;
     background-color: transparent;
@@ -700,7 +718,12 @@ section {
     font-size: 20px;
     line-height: 1.4;
     width: 100%;
-    margin-right: 20px;
+}
+
+.pfcontainer {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding: 0 24px;
 }
 
 .main-text {
@@ -763,7 +786,6 @@ section {
     border-radius: 10px;
     display: block;
     transition: transform 0.7s;
-    margin-left: 10px;
 }
 
 .work:hover img {
@@ -775,7 +797,6 @@ section {
     font-size: 20px;
     line-height: 1.4;
     width: 100%;
-    margin-right: 20px;
 }
 
 .exp-list {
@@ -819,10 +840,13 @@ section {
 
 .contact {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 3rem;
-    padding-left: 30px;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 0 24px;
     margin-top: 90px;
 }
 
@@ -1119,6 +1143,7 @@ form .btn2 {
     align-items: center;
     justify-content: center;
     gap: 18px;
+    padding: 20px 12px;
     width: 100%;
     min-height: 180px;
     overflow: hidden;
@@ -1143,6 +1168,7 @@ form .btn2 {
 .experience-visual i {
     color: #8fedff;
     font-size: 64px;
+    font-family: 'Gill Sans', 'Gill Sans MT';
 }
 
 .experience-visual span {
@@ -1151,6 +1177,9 @@ form .btn2 {
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    font-family: 'Gill Sans', 'Gill Sans MT';
 }
 
 .experience-status {
@@ -1161,6 +1190,7 @@ form .btn2 {
     border-radius: 20px;
     color: #0ef;
     font-size: 13px;
+    font-family: 'Gill Sans', 'Gill Sans MT';
 }
 
 .experience-company,
@@ -1169,191 +1199,287 @@ form .btn2 {
     font-size: 16px;
     line-height: 1.6;
     overflow-wrap: anywhere;
+    font-family: 'Gill Sans', 'Gill Sans MT';
 }
 
 .experience-period {
     margin-top: 8px;
     color: #9fe8f1;
+    font-family: 'Gill Sans', 'Gill Sans MT';
 }
 
-/* ===========================
-   TABLET FIX (1024px ↓)
-=========================== */
+.company-address{
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    font-family: 'Gill Sans', 'Gill Sans MT';
+}
+/* Tablet and mobile layouts. */
 @media (max-width: 1024px) {
-
-    .header{
-        padding: 15px 5%;
+    html {
+        scroll-padding-top: 170px;
     }
 
-    .navbar a{
-        font-size: 20px;
-        margin-left: 15px;
-    }
-
-    .home{
-        padding: 120px 5% 0;
+    .header {
+        position: sticky;
         flex-direction: column;
-        text-align: center;
-        height: auto;
+        gap: 4px;
+        padding: 12px 5%;
     }
 
-    .home-content{
-        max-width: 100%;
+    .navbar {
+        gap: 0 20px;
     }
 
-    .home-content h1{
-        font-size: 42px;
-    }
-
-    .home-content h3{
-        font-size: 24px;
-    }
-
-    .about{
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .about-img img{
-        margin: auto;
-        width: 80%;
-        height: auto;
-    }
-
-    .container2{
-        width: 100%;
-        margin: 0;
-    }
-
-    section{
-        justify-content: center;
-    }
-
-    .contact{
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    .contact-form form{
-        width: 100%;
-    }
-}
-
-/* ===========================
-   PHONE FIX (768px ↓)
-=========================== */
-@media (max-width: 768px) {
-
-    .header{
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .navbar{
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .navbar a{
-        font-size: 16px;
-        margin: 5px 10px;
-    }
-
-    .home{
-        padding-top: 140px;
-    }
-
-    .home-content h1{
-        font-size: 32px;
-    }
-
-    .home-content h3{
+    .navbar a {
         font-size: 18px;
+        min-height: 44px;
     }
 
-    .home-content p{
-        font-size: 14px;
+    .home {
+        min-height: calc(100svh - 120px);
+        height: auto;
+        padding: 64px 6%;
     }
 
-    .services-list,
-    .work-list,
-    .exp-list{
-        grid-template-columns: 1fr;
-    }
-
-    .container{
-        padding: 40px 20px;
-    }
-
-    .contact-text h2{
-        font-size: 45px;
-    }
-
-    .contact-text h2 span{
-        font-size: 45px;
-    }
-
-    .contact-form form input,
-    .contact-form textarea{
+    .home-content {
         width: 100%;
     }
 
-    form .btn2{
-        padding: 12px;
-        width: 100%;
+    .home-content h1 {
+        font-size: 44px;
     }
 
-}
-
-/* ===========================
-   SMALL PHONES (480px ↓)
-=========================== */
-@media (max-width: 480px) {
-
-    .logo{
-        font-size: 20px;
-    }
-
-    .home-content h1{
+    .home-content h3 {
         font-size: 26px;
     }
 
-    .home-content h3{
+    .about {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 48px 24px 0;
+    }
+
+    .about-img img {
+        display: block;
+        margin: auto;
+        width: min(100%, 400px);
+        height: auto;
+    }
+
+    .container2 {
+        width: 100%;
+        max-width: 760px;
+        margin: auto;
+        padding: 32px;
+    }
+
+    .about-text p {
+        margin-right: 0;
+        line-height: 1.6;
+        margin-bottom: 28px;
+    }
+
+    .container {
+        padding: 64px 24px;
+    }
+
+    .services-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 28px;
+    }
+
+    .services-list > div {
+        padding: 28px;
+    }
+
+    .main-text {
+        padding-top: 72px;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-top: 72px;
+    }
+
+    .contact-text h2, .contact-text h2 span {
+        font-size: 60px;
+    }
+
+    .contact-form form input, .contact-form textarea {
+        width: 100%;
+    }
+
+    form .btn2 {
+        padding: 14px 28px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .logo {
+        font-size: 22px;
+    }
+
+    .navbar {
+        gap: 0 16px;
+    }
+
+    .navbar a {
         font-size: 16px;
     }
 
-    .home-content p{
-        font-size: 13px;
+    .home {
+        background-image: linear-gradient(90deg, rgb(8 27 41 / 94%), rgb(8 27 41 / 60%)), url(bgsmall.png);
+        background-position: 70% center;
     }
 
-    .btn-box{
-        padding: 10px 18px;
-        font-size: 14px;
+    .home-content h1 {
+        font-size: clamp(32px, 8vw, 44px);
+        line-height: 1.2;
+        margin: 8px 0;
     }
 
-    .about-text h2,
-    .sub-title,
-    .main-text h2{
-        font-size: 36px;
+    .home-content h3 {
+        font-size: 22px;
+        line-height: 1.5;
     }
 
-    .work-list div h3,
-    .exp-list .exp > h3{
-        font-size: 20px;
+    .home-content h3:nth-of-type(2) {
+        min-height: 3em;
+        margin-bottom: 18px;
     }
 
-    .contact-text h2{
-        font-size: 32px;
+    .home-content p {
+        font-size: 18px;
+        text-align: left;
     }
 
-    .contact-text h2 span{
-        font-size: 32px;
+    .about-text h2, .sub-title, .main-text h2, .main-text h2 span,
+    .contact-text h2, .contact-text h2 span {
+        font-size: clamp(32px, 8vw, 48px);
+        line-height: 1.2;
     }
 
-    .top{
+    .about-text p {
+        font-size: 16px;
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .services-list, .work-list, .exp-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .work-list {
+        margin-top: 0;
+    }
+
+    .container2, .work, .experience-card, .contact-form form {
+        padding: 24px;
+    }
+
+    .work-list div h3, .exp-list .exp > h3 {
+        font-size: 24px;
+        margin-top: 24px;
+    }
+
+    .experience-visual {
+        min-height: 170px;
+    }
+
+    .contact-text h4 {
+        text-align: center;
+    }
+
+    .contact-text > p {
+        min-height: 140px;
+        margin-block: 20px;
+    }
+
+    .contact-list {
+        margin-bottom: 12px;
+    }
+
+    .contact-list li {
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+    }
+
+    .contact-form form input, .contact-form textarea {
+        padding: 14px;
+    }
+
+    .last-text {
+        padding: 24px 60px 24px 24px;
+        line-height: 1.6;
+    }
+
+    .top {
         bottom: 1rem;
         right: 1rem;
+        z-index: 50;
+    }
+}
+
+/* Reveal each section's content as it enters the viewport. Individual translate
+   keeps the existing card hover and photo-deck transforms independent. */
+html.scroll-animations,
+.scroll-animations body {
+    overflow-x: clip;
+}
+
+.scroll-animations [data-reveal] {
+    --reveal-distance: clamp(24px, 5vw, 64px);
+    --reveal-x: 0px;
+    --reveal-y: var(--reveal-distance);
+    opacity: 0;
+    translate: var(--reveal-x) var(--reveal-y);
+    transition: opacity 900ms ease,
+        translate 900ms cubic-bezier(.22, 1, .36, 1),
+        transform 500ms ease, box-shadow 500ms ease, background 500ms ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms;
+}
+
+.scroll-animations [data-reveal="left"] {
+    --reveal-x: calc(-1 * var(--reveal-distance));
+    --reveal-y: 0px;
+}
+
+.scroll-animations [data-reveal="right"] {
+    --reveal-x: var(--reveal-distance);
+    --reveal-y: 0px;
+}
+
+.scroll-animations [data-reveal].is-visible,
+.scroll-animations [data-reveal]:focus-within {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Reset offscreen immediately so every return gets the full entrance. */
+.scroll-animations [data-reveal]:not(.is-visible) {
+    transition: none;
+}
+
+.scroll-animations [data-reveal]:focus-within {
+    transition: none;
+}
+
+@media (max-width: 700px) {
+    .scroll-animations [data-reveal] {
+        --reveal-distance: 24px;
+        transition-duration: 700ms, 700ms, 500ms, 500ms, 500ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-animations [data-reveal] {
+        opacity: 1;
+        translate: none;
+        transition: none;
     }
 }
 

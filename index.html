@@ -14,7 +14,7 @@
 <body>
     <header class="header">
         <a href="#home" class="logo">Ely's Portfolio</a>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
             <a href="#home" style="--i:1" class="active"> Home</a>
             <a href="#about" style="--i:2"> About</a>
             <a href="#services" style="--i:3"> Services</a>
@@ -43,10 +43,10 @@
     </section>
 
     <section class="about" id="about">
-        <div class="about-img">
+        <div class="about-img" data-reveal="left">
             <img src="about-img.png">
         </div>
-        <div class="about-text">
+        <div class="about-text" data-reveal="right">
             <div class="container2">
                 <h2>About <span>Myself</span></h2>
                 <p>Let me introduce you myself. I'm a Bachelor's Degree Holder in Computer
@@ -76,9 +76,9 @@
     <section>
         <div class="services" id="services">
             <div class="container">
-                <h1 class="sub-title">My <span>Services</span></h1>
+                <h1 class="sub-title" data-reveal="up">My <span>Services</span></h1>
                 <div class="services-list">
-                    <div>
+                    <div data-reveal="left">
                         <i class='bx bx-code' style='color:#00efff'></i>
                         <h2><span>UI/UX</span> Design</h2>
                         <p>At <span>Ely's</span>, I am passionate about creating intuitive and engaging user
@@ -88,7 +88,7 @@
                             them into seamless and aesthetically pleasing digital interfaces.</p>
                         <a href="#skills" class="read">Learn More</a>
                     </div>
-                    <div>
+                    <div data-reveal="up" data-reveal-delay="90">
                         <i class='bx bxs-crop' style='color:#00efff'></i>
                         <h2><span>Web</span> Design</h2>
                         <p>Here at <span>Ely's</span>, I specialize in creating stunning, responsive, and user-friendly
@@ -98,7 +98,7 @@
                             also perform exceptionally.</p>
                         <a href="#skills" class="read">Learn More</a>
                     </div>
-                    <div>
+                    <div data-reveal="right" data-reveal-delay="180">
                         <i class='bx bx-mobile' style='color:#00eeff'></i>
                         <h2><span>Digital</span> Art</h2>
                         <p>In <span>Ely's</span>, I bring imagination to life through vibrant and captivating digital
@@ -113,7 +113,7 @@
     </section>
 
     <section class="skills-section" id="skills" aria-label="Skills">
-        <div class="container1">
+        <div class="container1" data-reveal="left">
             <div class="Technical-bars">
                 <h1 class="heading1">TECHNICAL SKILLS</h1>
                 <div class="bar"><i style="color:#c95d2e;" class='bx bxl-html5'></i>
@@ -151,7 +151,7 @@
             </div>
         </div>
 
-        <div class="container1">
+        <div class="container1" data-reveal="right" data-reveal-delay="90">
             <h1 class="heading1">PROFESSIONAL SKILLS</h1>
             <div class="radial-bars">
                 <div class="radial-bar">
@@ -199,24 +199,24 @@
     </section>
 
     <section>
-        <div id="portfolio" id="project">
-            <div class="main-text" id="project">
-                <h2>Digital <span>Artworks</span></h2>
+        <div id="portfolio">
+            <div class="main-text">
+                <h2 data-reveal="up">Digital <span>Artworks</span></h2>
 
-                <div id="portfolio">
+                <div class="artwork-gallery">
                     <div class="pfcontainer">
                         <div class="work-list">
-                            <div class="work">
+                            <div class="work" data-reveal="left">
                                 <img src="work-1.png">
                                 <div class="layer"></div>
                                 <h3>Gon Freecs Digital Art</h3>
                             </div>
-                            <div class="work">
+                            <div class="work" data-reveal="up" data-reveal-delay="90">
                                 <img src="work-2.png">
                                 <div class="layer"></div>
                                 <h3>Digital Portrait Art of Myself</h3>
                             </div>
-                            <div class="work">
+                            <div class="work" data-reveal="right" data-reveal-delay="180">
                                 <img src="work-3.png">
                                 <div class="layer"></div>
                                 <h3>Digital Portrait of our Dog Haru</h3>
@@ -226,17 +226,14 @@
                 </div>
             </div>
         </div>
-        </div>
-        </div>
-        </div>
     </section>
 
     <section>
         <div id="exp">
             <div class="main-text">
-                <h2>My <span>Experiences</span></h2>
+                <h2 data-reveal="up">My <span>Experiences</span></h2>
 
-                <div class="expcontainer experience-gallery">
+                <div class="expcontainer experience-gallery" data-reveal="up">
                     <div class="exp-list experience-deck" id="experience-photo-deck" role="button" tabindex="0" aria-expanded="false" aria-label="Spread experience photos">
                         <div class="exp">
                             <img src="disecting.png">
@@ -271,26 +268,35 @@
 
     <section id="work-experience" aria-labelledby="work-experience-heading">
         <div class="main-text" style="width: 100%;">
-            <h2 id="work-experience-heading">My Work <span>Experience</span></h2>
+            <h2 id="work-experience-heading" data-reveal="up">Work <span>Experience</span></h2>
             <div class="expcontainer">
                 <div class="exp-list">
-                    <article class="exp experience-card">
-                        <div class="experience-visual" aria-hidden="true">
-                            <i class="bx bx-cart-alt"></i>
-                            <span>Work Experience</span>
+                    <article class="exp experience-card" data-reveal="left">
+                        <div class="experience-visual">
+                            <i class="bx bx-brain" aria-hidden="true"></i>
+                            <span>AI System Developer</span>
                         </div>
-                        <h3>Purchasing Assistant</h3>
                         <p class="experience-company">Techbrokers Wastewater Solutions Inc.</p>
-                        <p class="experience-period"><time datetime="2025-09">September 2025</time> &ndash; Present</p>
-                        <span class="experience-status">Current role</span>
+                        <p class="company-address">Quezon City, Metro Manila</p>
+                        <p class="experience-period">December 2026 &ndash; Present</p>
                     </article>
-                    <article class="exp experience-card">
-                        <div class="experience-visual" aria-hidden="true">
-                            <i class="bx bx-cog"></i>
-                            <span>Work Experience</span>
+                    <article class="exp experience-card" data-reveal="up" data-reveal-delay="90">
+                        <div class="experience-visual">
+                            <i class="bx bx-cog" aria-hidden="true"></i>
+                            <span>Engineering Coordinator</span>
                         </div>
-                        <h3>Engineering Coordinator</h3>
-                        <p class="experience-period">Duration: 2 months</p>
+                        <p class="experience-company">Techbrokers Wastewater Solutions Inc.</p>
+                        <p class="company-address">Quezon City, Metro Manila</p>
+                        <p class="experience-period">July 2025 &ndash; August 2025</p>
+                    </article>
+                    <article class="exp experience-card" data-reveal="right" data-reveal-delay="180">
+                        <div class="experience-visual">
+                            <i class="bx bx-cart-alt" aria-hidden="true"></i>
+                            <span>Purchasing Assistant</span>
+                        </div>
+                        <p class="experience-company">Techbrokers Wastewater Solutions Inc.</p>
+                        <p class="company-address">Quezon City, Metro Manila</p>
+                        <p class="experience-period">September 2025 &ndash; November 2026</p>
                     </article>
                 </div>
             </div>
@@ -298,7 +304,7 @@
     </section>
 
     <section class="contact" id="Contact">
-        <div class="contact-text">
+        <div class="contact-text" data-reveal="left">
             <h2>Contact <span>Me</span></h2>
             <h4>Let's Work Together!</h4>
             <p><span class="text1"></span></p>
@@ -315,7 +321,7 @@
             </div>
         </div>
 
-        <div class="contact-form">
+        <div class="contact-form" data-reveal="right" data-reveal-delay="90">
             <form name="submit-to-google-sheet">
                 <input type="text" name="Name" placeholder="Full Name" required>
                 <input type="email" name="Email" placeholder="Email Address" required>
@@ -331,6 +337,7 @@
     </div>
     <a href="#" class="top"><i class='bx bx-chevrons-up'></i></a>
 
+    <script src="scroll-reveal.js"></script>
     <script src="experience-gallery.js"></script>
     <script src="main.js"></script>
     <form name="submit-to-google-sheet">
